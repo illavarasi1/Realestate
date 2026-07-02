@@ -18,6 +18,6 @@ const swaggerSpec = swaggerJsdoc({
       securitySchemes: { bearerAuth: { type:'http', scheme:'bearer', bearerFormat:'JWT' } },
     },
   },
-  apis: [path.join(__dirname, '../routes/*.js')],
+  apis: ['./src/routes/*.js'],
 });
 export default swaggerSpec;
