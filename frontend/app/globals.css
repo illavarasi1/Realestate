@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Muli:wght@400;500;600;700&family=Comfortaa:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── PHP Project Color Variables ─────────────────────────────── */
+:root {
+  --primary:      #2962ff;
+  --primary-dark: #0044ff;
+  --sidebar-bg:   #3a4352;
+  --success:      #7bb13c;
+  --danger:       #e84646;
+  --warning:      #ffbc34;
+  --info:         #009efb;
+}
+
+body { font-family: 'Muli', sans-serif; background: #f8f9fa; color: #333; }
+
+@layer components {
+  /* Buttons — PHP blue */
+  .btn { @apply inline-flex items-center justify-center px-5 py-2.5 rounded font-semibold text-sm transition-all duration-200 disabled:opacity-60 cursor-pointer border-0; }
+  .btn-primary   { background: var(--primary);  color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-success   { background: var(--success);  color: #fff; }
+  .btn-success:hover { background: #699834; }
+  .btn-danger    { background: var(--danger);   color: #fff; }
+  .btn-danger:hover  { background: #e63333; }
+  .btn-warning   { background: var(--warning);  color: #fff; }
+  .btn-info      { background: var(--info);     color: #fff; }
+  .btn-outline   { @apply border-2 bg-transparent; border-color: var(--primary); color: var(--primary); }
+  .btn-outline:hover { background: var(--primary); color: #fff; }
+  .btn-sm        { @apply px-3 py-1.5 text-xs; }
+  .btn-lg        { @apply px-7 py-3 text-base; }
+
+  /* Form inputs */
+  .form-control  { @apply w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-primary transition; }
+  .form-label    { @apply block text-sm font-semibold text-gray-700 mb-1; }
+  .form-group    { @apply mb-4; }
+
+  /* Cards */
+  .card          { @apply bg-white rounded shadow-sm overflow-hidden; }
+  .card-header   { @apply px-5 py-3 border-b border-gray-200 font-semibold text-gray-700; }
+  .card-body     { @apply p-5; }
+
+  /* Badges */
+  .badge         { @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .badge-primary { background: var(--primary); color: #fff; }
+  .badge-success { background: var(--success); color: #fff; }
+  .badge-danger  { background: var(--danger);  color: #fff; }
+  .badge-warning { background: var(--warning); color: #fff; }
+  .badge-info    { background: var(--info);    color: #fff; }
+  .badge-pending { background:#fef9c3; color:#92400e; }
+  .badge-read    { background:#dbeafe; color:#1e40af; }
+  .badge-replied { background:#dcfce7; color:#15803d; }
+
+  /* Sidebar — PHP #3a4352 */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:text-white transition-colors rounded;
+  }
+  .sidebar-link:hover { background: rgba(255,255,255,0.08); }
+  .sidebar-link.active { background: var(--primary); color: #fff; }
+
+  /* Page header */
+  .page-header   { background: var(--primary); color: #fff; @apply py-8 px-6; }
+
+  /* Property card */
+  .prop-card     { @apply card cursor-pointer; transition: transform 0.2s, box-shadow 0.2s; }
+  .prop-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+  /* Table */
+  .table         { @apply w-full text-sm; }
+  .table th      { @apply text-left px-4 py-3 text-gray-600 font-semibold border-b bg-gray-50; }
+  .table td      { @apply px-4 py-3 border-b border-gray-100; }
+  .table tr:hover td { @apply bg-gray-50; }
+
+  /* Alert */
+  .alert         { @apply rounded px-4 py-3 text-sm font-medium; }
+  .alert-success { background:#f0fdf4; color:#15803d; border:1px solid #86efac; }
+  .alert-danger  { background:#fef2f2; color:#b91c1c; border:1px solid #fca5a5; }
+  .alert-warning { background:#fffbeb; color:#92400e; border:1px solid #fde68a; }
+  .alert-info    { background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; }
+}
